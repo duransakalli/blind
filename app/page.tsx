@@ -26,7 +26,7 @@ export default function Home() {
         />
         <div className="wrap relative">
           <p className="label flex items-center gap-2">
-            <MapPin size={16} /> Surrey, British Columbia
+            <MapPin size={16} /> Serving the Lower Mainland, BC
           </p>
           <h1>
             Custom blinds
@@ -34,7 +34,8 @@ export default function Home() {
             &amp; shades
           </h1>
           <p className="intro">
-            Made for your windows. Measured and installed by our local team.
+            Custom window coverings, professionally measured and installed
+            across Metro Vancouver and the Fraser Valley.
           </p>
           <a className="button" href="#quote">
             Request a Quote <ArrowRight size={19} />
@@ -82,12 +83,18 @@ export default function Home() {
       </section>
       <section className="wrap blockspace" id="about">
         <p className="label">About us</p>
-        <h2>Local to Surrey, BC</h2>
+        <h2>Proudly serving British Columbia</h2>
         <p className="max-w-2xl">
           We’re a two-person team helping homeowners choose and install blinds
-          across Surrey and nearby communities. Tell us your city and we’ll
-          confirm service in your area.
+          across the Lower Mainland. Planning a project elsewhere in BC? Tell us
+          where you live and we’ll discuss a visit.
         </p>
+        <a
+          className="inline-flex items-center gap-2 mt-5 underline underline-offset-4"
+          href="/service-areas"
+        >
+          Explore our service areas <ArrowRight size={16} />
+        </a>
         {services.length > 0 && (
           <div className="gallery services">
             {services.map(({ id, alt }) => (
@@ -97,8 +104,9 @@ export default function Home() {
         )}
         {inspiration.some((_, i) => source(i + 26)) && (
           <>
-            <h2 className="mt-16">Design inspiration</h2>
-            <p>AI-generated design examples</p>
+            <h2 id="gallery" className="mt-16">
+              Design inspiration
+            </h2>
             <div className="gallery inspiration">
               {inspiration.map(
                 (s, i) =>

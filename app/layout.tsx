@@ -2,15 +2,16 @@ import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource-variable/newsreader/index.css";
 import "./style.css";
 import { ArrowUpRight } from "lucide-react";
+import { QuoteLink } from "./quote-link";
 import { Menu } from "./menu";
 
 export const metadata = {
   title: {
-    default: "Custom Blinds & Shades in Surrey, BC",
-    template: "%s | Surrey, BC",
+    default: "Custom Blinds & Shades | Metro Vancouver & Lower Mainland, BC",
+    template: "%s | Lower Mainland, BC",
   },
   description:
-    "Explore roller, zebra, blackout and motorized shades. Local measuring and installation in Surrey, BC. Request a quote and hear back within 24 hours.",
+    "Explore roller, zebra, blackout and motorized shades. Measuring and installation across Metro Vancouver and the Fraser Valley. Request a quote and hear back within 24 hours.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -21,13 +22,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             Blinds &amp; Shades
           </a>
           <Menu />
-          <a className="button" href="/#quote">
+          <QuoteLink>
             Request a Quote <ArrowUpRight size={17} />
-          </a>
+          </QuoteLink>
         </header>
         <main>{children}</main>
         <footer className="wrap flex flex-wrap justify-between gap-5">
-          <span>Surrey, British Columbia</span>
+          <span>
+            Serving the Lower Mainland and communities across British Columbia.
+          </span>
+          <a href="/service-areas">Service Areas</a>
           <a href="/privacy">Privacy</a>
         </footer>
       </body>

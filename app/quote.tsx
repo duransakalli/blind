@@ -5,7 +5,7 @@ import { ArrowRight, CheckCircle } from "lucide-react";
 import { options, products } from "./catalog";
 
 const key = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-export function Quote() {
+export function Quote({ city = "" }: { city?: string }) {
   const [selection, setSelection] = useState(options[0]);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
@@ -63,6 +63,7 @@ export function Quote() {
               City
               <input
                 name="city"
+                defaultValue={city}
                 autoComplete="address-level2"
                 maxLength={80}
                 required
