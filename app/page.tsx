@@ -4,7 +4,12 @@ import { Photo, source } from "./photo";
 import { Quote } from "./quote";
 
 export default function Home() {
-  const extras = [6, 23, 24, 25].filter(source);
+  const services = [
+    { id: 23, alt: "Measuring the width of a window recess" },
+    { id: 24, alt: "Comparing fabric samples in daylight" },
+    { id: 6, alt: "Fitting a roller shade bracket" },
+    { id: 25, alt: "Two installers positioning a shade" },
+  ].filter(({ id }) => source(id));
   const inspiration = [
     "Family home",
     "City condo",
@@ -83,14 +88,10 @@ export default function Home() {
           across Surrey and nearby communities. Tell us your city and we’ll
           confirm service in your area.
         </p>
-        {extras.length > 0 && (
-          <div className="gallery">
-            {extras.map((i) => (
-              <Photo
-                key={i}
-                id={i}
-                alt="Illustration of in-home measuring, fabric selection and installation"
-              />
+        {services.length > 0 && (
+          <div className="gallery services">
+            {services.map(({ id, alt }) => (
+              <Photo key={id} id={id} alt={alt} />
             ))}
           </div>
         )}
@@ -98,7 +99,7 @@ export default function Home() {
           <>
             <h2 className="mt-16">Design inspiration</h2>
             <p>AI-generated design examples</p>
-            <div className="gallery">
+            <div className="gallery inspiration">
               {inspiration.map(
                 (s, i) =>
                   source(i + 26) && <Photo key={s} id={i + 26} alt={s} />,

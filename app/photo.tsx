@@ -2,12 +2,15 @@ import { readdirSync } from "node:fs";
 import Image from "next/image";
 import names from "../public/images/filenames.json";
 
-const files = readdirSync("public/images");
+const files = readdirSync("public/images").filter((file) =>
+  /\.(webp|png|jpe?g|avif)$/i.test(file),
+);
 export function source(id: number) {
-  return files.find(
-    (file) =>
-      /\.(webp|png|jpe?g|avif)$/i.test(file) &&
-      file.toLowerCase().replace(/\.[^.]+$/, "") === names[id - 1],
+  const name = names[id - 1];
+  const prefix = name.slice(0, 2);
+  return (
+    files.find((file) => file.toLowerCase().replace(/\.[^.]+$/, "") === name) ??
+    files.find((file) => file.startsWith(prefix) && /[ ._–—-]/.test(file[2]))
   );
 }
 
@@ -25,7 +28,7 @@ export function Photo({
     <div className={"photo " + className}>
       {file ? (
         <Image
-          src={"/images/" + file}
+          src={"/images/" + encodeURIComponent(file)}
           alt={alt}
           fill
           priority={id === 1}
